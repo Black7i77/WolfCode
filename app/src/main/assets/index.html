@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>WolfCode</title>
+<link rel="icon" href="wolf.svg">
+<link rel="stylesheet" href="cm.css">
+<link rel="stylesheet" href="skin.css">
+</head>
+<body data-page="code">
+<header id="bar">
+  <div class="brand"><img src="wolf.svg" alt="">WolfCode</div><div class="divider"></div>
+  <button id="project" title="Projects"><i data-i="Box"></i><b id="name"></b><i data-i="ChevronDown"></i></button>
+  <button id="cmd" title="Find files and commands"><i data-i="Search"></i><span>Find files or commands</span><kbd>Ctrl K</kbd></button>
+  <div class="grow"></div>
+  <button id="download" title="Export project ZIP"><i data-i="Download"></i><span>Export</span></button>
+  <button id="run" title="Run preview (Ctrl + Enter)" class="primary"><i data-i="Play"></i><span>Run</span></button>
+  <span class="divider desktop"></span>
+  <button id="right" class="icon desktop" title="Toggle agent panel"><i data-i="PanelRight"></i></button>
+  <button id="mobileMenu" class="icon mobile" title="Workspace commands"><i data-i="MoreHorizontal"></i></button>
+</header>
+<main>
+  <nav class="rail desktop">
+    <button id="filesBtn" title="Explorer" class="icon selected"><i data-i="Files"></i></button>
+    <button id="searchBtn" title="Search project" class="icon"><i data-i="Search"></i></button>
+    <button id="agentsBtn" title="Agent connections" class="icon"><i data-i="PlugZap"></i></button>
+    <div class="grow"></div>
+    <button id="help" title="Quick guide" class="icon"><i data-i="CircleHelp"></i></button>
+    <button id="settings" title="Editor settings" class="icon"><i data-i="Settings"></i></button>
+  </nav>
+  <aside id="side">
+   <div class="panelbar"><b id="sideTitle">Explorer</b><span class="grow"></span>
+    <button class="icon mobile" id="mobileSearch" title="Toggle search"><i data-i="Search"></i></button>
+    <button class="icon" id="newFile" title="New file"><i data-i="FilePlus2"></i></button>
+    <button class="icon" id="upload" title="Import files or a ZIP"><i data-i="Upload"></i></button>
+    <button class="icon" id="more" title="Project actions"><i data-i="MoreHorizontal"></i></button>
+   </div>
+   <div id="tree"></div>
+   <div id="searchbox" hidden><input type="search" placeholder="Search all files" id="query" aria-label="Search this project"><div id="results"></div></div>
+  </aside>
+  <section id="work">
+    <div id="source">
+      <div id="tabs"></div>
+      <div id="crumb"><div id="path"></div><div class="grow"></div>
+        <button id="langPick" title="Change language"></button><button id="undo" class="icon" title="Undo"><i data-i="Undo2"></i></button>
+        <button id="redo" class="icon" title="Redo"><i data-i="Redo2"></i></button>
+        <button id="find" title="Find and replace" class="icon"><i data-i="Search"></i></button>
+        <button id="sourceMenu" class="icon" title="File actions"><i data-i="MoreHorizontal"></i></button>
+      </div>
+      <div id="editor"></div>
+    </div>
+    <div id="split" title="Resize preview"></div>
+    <div id="output">
+      <div id="outbar">
+        <button id="see"><i data-i="Monitor"></i>Preview</button>
+        <button id="log"><i data-i="SquareTerminal"></i>Console<span id="count"></span></button>
+        <div class="grow"></div>
+        <button id="stop" hidden title="Stop code"><i data-i="Square"></i>Stop</button><button id="auto" title="Toggle live preview"><span class="dot"></span>Live</button>
+        <button id="refresh" title="Run again" class="icon"><i data-i="RefreshCw"></i></button>
+        <button id="expand" title="Expand or restore" class="icon"><i data-i="Maximize2"></i></button>
+        <button id="hideOut" title="Close output" class="icon"><i data-i="X"></i></button>
+      </div>
+      <div id="screen"></div>
+      <div id="console" hidden></div>
+    </div>
+  </section>
+  <aside id="agent">
+   <div class="panelbar">
+    <i data-i="Sparkles"></i><b>Agent</b><div class="grow"></div>
+    <button id="clear" title="New conversation" class="icon"><i data-i="MessageSquarePlus"></i></button>
+    <button id="connections" title="Manage connections" class="icon"><i data-i="SlidersHorizontal"></i></button>
+   </div>
+   <div id="conversation"></div>
+   <div id="composeBox">
+    <div id="composer">
+      <div id="context"></div>
+      <textarea id="ask" rows="2" maxlength="12000" placeholder="Ask your agent to build or edit…" aria-label="Message your agent"></textarea>
+      <div id="bottom">
+       <button id="attach" title="Choose which files to share" class="icon"><i data-i="Paperclip"></i></button>
+       <button id="choose"></button><div class="grow"></div>
+       <button id="send" class="primary icon" title="Send message"><i data-i="ArrowUp"></i></button>
+      </div>
+    </div>
+    <div id="privacy"></div>
+   </div>
+  </aside>
+</main>
+<footer class="desktop">
+  <span id="saveState"></span><span id="fileCount"></span>
+  <button id="toggleOutput" title="Show or hide output"><i data-i="PanelBottom"></i>Output</button>
+  <div class="grow"></div><span id="pos"></span><button id="spaces"></button><span>UTF-8</span><button id="lang" title="Change language"></button>
+</footer>
+<nav class="mobile" id="nav">
+ <button data-page="files"><i data-i="Files"></i>Files</button>
+ <button data-page="code" class="selected"><i data-i="CodeXml"></i>Code</button>
+ <button data-page="preview"><i data-i="MonitorPlay"></i>Preview</button>
+ <button data-page="agent"><i data-i="Sparkles"></i>Agent</button>
+</nav>
+<input id="picker" type="file" multiple hidden>
+<dialog id="modal"><div class="modalHead"><b></b><div class="grow"></div><button class="icon" title="Close" id="close"><i data-i="X"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="icons.js"></script><script src="cm.js"></script><script src="modes.js"></script><script src="sample.js"></script>
+<script src="tools.js"></script><script src="languages.js"></script><script src="engines.js"></script><script src="runner.js"></script><script src="studio.js"></script><script src="preview.js"></script><script src="agent.js"></script><script src="boot.js"></script>
+</body></html>
