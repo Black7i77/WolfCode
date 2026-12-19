@@ -53,3 +53,7 @@ You choose the files, inspect additions and removals, and decide which edits to 
 Try one edit on a real project and tell us what happened. Include your device, browser or Android version and the steps to reproduce the problem. Keep API keys, private code and personal details out of issues.
 
 If WolfCode helped you build something, a star helps other developers find the project.
+
+## Licence
+
+Original code and documentation are [source-available under the WolfCode Non-Commercial Licence 1.0](LICENSE). Free personal and educational use, modification and sharing are permitted for non-commercial purposes with attribution. Commercial use, including resale and internal business use, requires prior written permission. Third-party terms and earlier grants remain in force. [Previous licence](https://github.com/Black7i77/WolfCode/blob/07dc74435d4b0ab993d24f3ecf149c4d459d1e07/LICENSE). See [licensing details](LICENSING.md).
